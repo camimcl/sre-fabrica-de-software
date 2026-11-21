@@ -31,3 +31,9 @@ temp/
 .kiro
 .vscode
 .qa-local/
+
+# Saídas locais de testes, backups e IDEs (Sprint 11)
+test-results/
+*.dump
+model-artifacts-backup/
+.idea/

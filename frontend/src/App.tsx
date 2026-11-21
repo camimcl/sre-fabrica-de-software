@@ -73,7 +73,7 @@ export default function App() {
   const viewCopy: Record<View, { eyebrow: string, title: string, description: string }> = {
     projects: { eyebrow: 'Configuração', title: 'Projetos e endpoints', description: 'Organize os alvos autorizados antes de executar qualquer carga.' },
     tests: { eyebrow: 'Operação', title: 'Cenários e controle adaptativo', description: 'Execute carga, acompanhe métricas e administre o modelo local.' },
-    reports: { eyebrow: 'Evidências', title: 'Histórico e relatórios', description: 'Meça e compare FIXED, RULES e AI_HYBRID em condições equivalentes.' },
+    reports: { eyebrow: 'Evidências', title: 'Histórico e relatórios', description: 'Meça e compare as estratégias Fixa, Regras e IA híbrida em condições equivalentes.' },
     dashboard: { eyebrow: 'Acompanhamento', title: 'Dashboard e auditoria', description: 'Indicadores reais, consultas com filtros, exportação e histórico de operações.' },
     users: { eyebrow: 'Administração', title: 'Usuários e acesso', description: 'Gerencie perfis e permissões do ambiente.' },
   }

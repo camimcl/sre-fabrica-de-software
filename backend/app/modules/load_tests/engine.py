@@ -33,7 +33,7 @@ from app.modules.intelligence.dataset import features_from_window
 from app.modules.intelligence.models import ModelVersion, RiskPrediction
 from app.modules.intelligence.predictor import SklearnRiskPredictor
 from app.modules.load_tests.models import TestExecution
-from app.modules.load_tests.target import WINDOW_DURATION_MS, resolve_execution_target
+from app.modules.load_tests.target import WINDOW_DURATION_MS, resolve_execution_target  # noqa: F401 - reexportado para os testes do motor
 from app.modules.metrics.models import MetricWindow
 
 

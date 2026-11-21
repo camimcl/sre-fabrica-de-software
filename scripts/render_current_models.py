@@ -3,7 +3,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 R=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(R/'backend'))
-from app.db import models
+from app.db import models  # noqa: F401 - registra os modelos ORM nos metadados
 from app.db.base import Base
 D=R/'docs/diagrams'
 # Current relational exports are derived from ORM metadata, including every column.

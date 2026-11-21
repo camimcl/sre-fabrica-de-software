@@ -241,7 +241,7 @@ def create_comparison_report(
 
     grouped_executions: dict[ControlStrategy, list[TestExecution]] = defaultdict(list)
     canonical_conditions: dict | None = None
-    for execution, scenario in rows:
+    for execution, _scenario in rows:
         if execution.status != ExecutionStatus.COMPLETED:
             raise HTTPException(
                 status_code=409,
