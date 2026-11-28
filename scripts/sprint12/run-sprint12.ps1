@@ -46,10 +46,10 @@ Write-Host '== 3. Conta QA local'
 $credFile = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'loadforge-credenciais-locais.txt'
 if (Test-Path $credFile) { $email, $password = Get-Content $credFile | Select-Object -First 2 }
 else {
-  $email = 'qa@loadforge.local'; $password = New-Secret 20
-  Get-Content (Join-Path $PSScriptRoot 'create_qa.py') | docker compose exec -T -e "LF_PW=$password" -e "LF_EMAIL=$email" api python - 2>&1 | Out-Host
+  $email = 'qa.grupo21@loadforge.dev'; $password = New-Secret 20
+  Get-Content (Join-Path $PSScriptRoot 'create_qa.py') | docker compose exec -T -e "LF_PW=$password" -e "LF_EMAIL=$email" api python - | Out-Host
   if ($LASTEXITCODE -eq 0) { Set-Content -Encoding ascii $credFile @($email, $password) }
-  else { $status.erro = 'Ja existe QA neste banco; crie o arquivo loadforge-credenciais-locais.txt (email e senha) em Documentos'; Save-Status; Stop-Transcript; exit 1 }
+  else { $status.erro = 'Falha ao criar a conta QA (veja a saida acima). Se ja existir QA, crie loadforge-credenciais-locais.txt (email e senha) em Documentos'; Save-Status; Stop-Transcript; exit 1 }
 }
 
 Write-Host '== 4. Alvo de laboratorio'
