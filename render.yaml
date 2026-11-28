@@ -1,0 +1,50 @@
+# Blueprint do Render: banco PostgreSQL, API FastAPI e alvo controlado para a demonstração.
+# O frontend é publicado na Vercel (ver frontend/vercel.json) e fala com a API por /api.
+databases:
+  - name: loadforge-db
+    plan: free
+    region: virginia
+    databaseName: loadforge_db
+    user: loadforge_db_user
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: loadforge-api
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: sh -c "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 10000"
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: POSTGRES_HOST
+        fromDatabase: { name: loadforge-db, property: host }
+      - key: POSTGRES_PORT
+        fromDatabase: { name: loadforge-db, property: port }
+      - key: POSTGRES_DB
+        fromDatabase: { name: loadforge-db, property: database }
+      - key: POSTGRES_USER
+        fromDatabase: { name: loadforge-db, property: user }
+      - key: POSTGRES_PASSWORD
+        fromDatabase: { name: loadforge-db, property: password }
+      - key: LOADFORGE_TOKEN_SECRET
+        generateValue: true
+      - key: LOADFORGE_MODEL_DIR
+        value: /tmp/loadforge-models
+      - key: LOADFORGE_MANAGED_RUNTIME
+        value: "1"
+
+  - type: web
+    name: loadforge-target
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: python --version
+    startCommand: python scripts/qa/target.py
+    envVars:
+      - key: PORT
+        value: "8080"
