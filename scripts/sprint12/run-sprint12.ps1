@@ -47,8 +47,7 @@ $credFile = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'loadforge-c
 if (Test-Path $credFile) { $email, $password = Get-Content $credFile | Select-Object -First 2 }
 else {
   $email = 'qa@loadforge.local'; $password = New-Secret 20
-  $code = "import os,getpass,sys,runpy; getpass.getpass=lambda *a,**k: os.environ['LF_PW']; sys.argv=['app.cli','create-qa','--name','QA Grupo 21','--email','$email']; runpy.run_module('app.cli', run_name='__main__')"
-  docker compose exec -T -e "LF_PW=$password" api python -c $code
+  Get-Content (Join-Path $PSScriptRoot 'create_qa.py') | docker compose exec -T -e "LF_PW=$password" -e "LF_EMAIL=$email" api python - 2>&1 | Out-Host
   if ($LASTEXITCODE -eq 0) { Set-Content -Encoding ascii $credFile @($email, $password) }
   else { $status.erro = 'Ja existe QA neste banco; crie o arquivo loadforge-credenciais-locais.txt (email e senha) em Documentos'; Save-Status; Stop-Transcript; exit 1 }
 }
