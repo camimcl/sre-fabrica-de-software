@@ -4,12 +4,12 @@ Plataforma web para planejamento, execução e análise de testes de carga contr
 
 Projeto Integrador de Fábrica de Software e Tópicos Avançados da UNINASSAU, turma 2026.2.
 
-**Versão candidata: 1.0.0-rc.1 (Sprint 10).** Repositório oficial:
+**Versão final: 1.0.0 (Code Freeze da Sprint 12, tag `v1.0.0`).** Repositório oficial:
 [camimcl/sre-fabrica-de-software](https://github.com/camimcl/sre-fabrica-de-software).
 Consulte o [Manual do Usuário](docs/manual-usuario.md), o
 [Manual Técnico](docs/manual-tecnico.md), o [guia da RC](docs/release-candidate.md),
-a [referência completa da API](docs/api/README.md) e o
-[relatório da Sprint 11](docs/relatorio-sprint-11.md).
+a [referência completa da API](docs/api/README.md), o
+[relatório da Sprint 12](docs/relatorio-sprint-12.md) e o [CHANGELOG](CHANGELOG.md).
 
 ## Problema
 
@@ -203,6 +203,17 @@ Documentação final e preparação da entrega: [Manual do Usuário](docs/manual
 [Manual Técnico](docs/manual-tecnico.md), revisão completa do código e organização do
 repositório. O [relatório da Sprint 11](docs/relatorio-sprint-11.md) registra a
 revisão realizada, as correções, o índice da documentação consolidada e as pendências.
+
+## Sprint 12
+
+Versão final **1.0.0** com Code Freeze (tag `v1.0.0`): CPU do gerador medida por
+janela, modelo de IA treinado com dados reais e aprovado (recall ≥ 0,80),
+comparação Fixa × Regras × IA híbrida com o modelo ativo, planejamento dos vídeos e
+roteiro do ensaio. Para reproduzir tudo no Windows com Docker Desktop aberto, dê dois
+cliques em `scripts/sprint12/RODAR-SPRINT12.bat`. Consulte o
+[relatório da Sprint 12](docs/relatorio-sprint-12.md),
+o [planejamento dos vídeos](docs/planejamento-videos.md) e o
+[roteiro do ensaio](docs/ensaio-apresentacao.md).
 
 ## Como executar localmente com Docker
 

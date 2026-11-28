@@ -1,0 +1,158 @@
+{
+  "id": "e1dd02b6-2f97-4e17-9f77-21f1725d082a",
+  "project_id": "eb28c654-3640-4bd5-8950-f58c94964af7",
+  "created_by": "e3d9d681-b53c-4972-8f01-3059e54614bc",
+  "name": "Sprint 12 - Fixa x Regras x IA híbrida (modelo aprovado)",
+  "repetitions_per_strategy": 3,
+  "conditions_fingerprint": "a1e3712bd49ea8eab875eed7921ad123f1d740ed892a68093abcc55b37d8e4ab",
+  "conditions": {
+    "duration_seconds": 40,
+    "error_rate_limit": "0.05000",
+    "initial_concurrency": 2,
+    "max_concurrency": 40,
+    "p95_limit_ms": 80,
+    "ramp_up_per_window": 2,
+    "target": {
+      "base_url": "http://loadforge-target:8080/capacity",
+      "endpoint_id": "56529579-26ea-45ea-aa7f-f4301db3eca7",
+      "http_method": "GET",
+      "window_duration_ms": 2000
+    },
+    "timeout_ms": 2000
+  },
+  "results": {
+    "AI_HYBRID": {
+      "compliance_rate": {
+        "maximum": 1.0,
+        "mean": 1.0,
+        "minimum": 1.0,
+        "standard_deviation": 0.0
+      },
+      "error_rate": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "standard_deviation": 0.0
+      },
+      "latency_p95_ms": {
+        "maximum": 45.35,
+        "mean": 44.71667,
+        "minimum": 44.2,
+        "standard_deviation": 0.47668
+      },
+      "peak_concurrency": 16,
+      "runs": 3,
+      "successful_requests": 34062,
+      "throughput_rps": {
+        "maximum": 285.4414,
+        "mean": 285.38393,
+        "minimum": 285.3265,
+        "standard_deviation": 0.04691
+      },
+      "timeouts": 0,
+      "total_requests": 34062
+    },
+    "FIXED": {
+      "compliance_rate": {
+        "maximum": 0.6,
+        "mean": 0.6,
+        "minimum": 0.6,
+        "standard_deviation": 0.0
+      },
+      "error_rate": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "standard_deviation": 0.0
+      },
+      "latency_p95_ms": {
+        "maximum": 74.4,
+        "mean": 74.33333,
+        "minimum": 74.25,
+        "standard_deviation": 0.06236
+      },
+      "peak_concurrency": 40,
+      "runs": 3,
+      "successful_requests": 34212,
+      "throughput_rps": {
+        "maximum": 285.4214,
+        "mean": 285.0905,
+        "minimum": 284.875,
+        "standard_deviation": 0.23752
+      },
+      "timeouts": 0,
+      "total_requests": 34212
+    },
+    "RULES": {
+      "compliance_rate": {
+        "maximum": 1.0,
+        "mean": 1.0,
+        "minimum": 1.0,
+        "standard_deviation": 0.0
+      },
+      "error_rate": {
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "standard_deviation": 0.0
+      },
+      "latency_p95_ms": {
+        "maximum": 57.85,
+        "mean": 57.65,
+        "minimum": 57.5,
+        "standard_deviation": 0.1472
+      },
+      "peak_concurrency": 18,
+      "runs": 3,
+      "successful_requests": 34133,
+      "throughput_rps": {
+        "maximum": 285.8111,
+        "mean": 285.52193,
+        "minimum": 285.3308,
+        "standard_deviation": 0.20797
+      },
+      "timeouts": 0,
+      "total_requests": 34133
+    },
+    "ai_evidence": {
+      "fallback_windows": 0,
+      "inference_windows": 60,
+      "model_version_ids": [
+        "2058ab25-e60f-47a6-a8c2-009499cf680c"
+      ],
+      "unverified_windows": 0,
+      "windows": 60
+    },
+    "comparisons": {
+      "AI_HYBRID_vs_FIXED": {
+        "error_rate_change_percent": null,
+        "latency_p95_change_percent": -39.843,
+        "throughput_change_percent": 0.103
+      },
+      "AI_HYBRID_vs_RULES": {
+        "error_rate_change_percent": null,
+        "latency_p95_change_percent": -22.434,
+        "throughput_change_percent": -0.048
+      }
+    },
+    "metric_definitions": {
+      "latency_p95_ms": "Mean of per-window P95 values per execution, then statistics across repetitions; not a global P95.",
+      "standard_deviation": "Population standard deviation of the selected repetitions.",
+      "throughput_rps": "Requests divided by observed metric-window duration; excludes time between windows."
+    },
+    "warnings": []
+  },
+  "conclusion": "Descriptive comparison generated from equivalent repeated executions. Positive throughput deltas favor AI_HYBRID; negative latency and error deltas favor AI_HYBRID. Dispersion is reported and no statistical significance or production generalization is implied.",
+  "execution_ids": [
+    "983af428-ee54-4fb1-bb20-02f699968d75",
+    "8f6e4e65-8d3d-4a5e-8c9b-78de1df974cd",
+    "7b13d07d-5c41-4814-a37e-319813ada82f",
+    "d41afa0c-d081-4b6c-a1b6-a68394c7b1fa",
+    "cfa894ab-4a51-4388-bf78-6085476f362e",
+    "826aea62-1b44-44e2-b794-e159b2839fc2",
+    "e01df47c-3b17-4ee1-ad91-b34d1e99f5f8",
+    "fda4a6ac-f6aa-46db-9863-a3bc93a01d7b",
+    "94514ffd-b0b9-4687-9400-a205949e6475"
+  ],
+  "generated_at": "2026-11-28T20:10:34.556808Z"
+}

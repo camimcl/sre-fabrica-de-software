@@ -1,6 +1,6 @@
 # Manual Técnico
 
-Este manual reúne as informações necessárias para compreender, instalar, executar e manter o LoadForge **1.0.0-rc.1** (grafia PEP 440 no backend: `1.0.0rc1`). As referências detalhadas permanecem no repositório e são indicadas em cada seção.
+Este manual reúne as informações necessárias para compreender, instalar, executar e manter o LoadForge **1.0.0** (versão final, tag `v1.0.0`). As referências detalhadas permanecem no repositório e são indicadas em cada seção.
 
 ## Visão geral da arquitetura
 
@@ -210,7 +210,7 @@ Códigos de erro padronizados: 401 (credencial ausente/expirada), 403 (perfil ou
 
 | Item | Implementação |
 |---|---|
-| Características (12) | concorrência, throughput, latências p50/p95/p99, taxa de erro, timeouts, CPU e memória do gerador e tendências de throughput, p95 e erro. A CPU ainda é registrada como 0 e a memória é o pico do processo (ver `docs/ficha-modelo-e-dataset.md`) |
+| Características (12) | concorrência, throughput, latências p50/p95/p99, taxa de erro, timeouts, CPU e memória do gerador e tendências de throughput, p95 e erro. A CPU é a do processo gerador na janela e a memória é o pico do processo (ver `docs/ficha-modelo-e-dataset.md`) |
 | Rótulo | violação do limite de p95 ou da taxa de erro nas **5 janelas seguintes** (~10 s nominais) |
 | Dados | apenas execuções concluídas; divisão cronológica 60/20/20 com exclusão nas fronteiras (`chronological-60-20-20-purged`) |
 | Candidatos | Regressão Logística e Random Forest, `class_weight="balanced"`, `random_state=42` |
@@ -248,4 +248,4 @@ Sem modelo aprovado, com artefato adulterado ou falha de inferência, o controle
 - **Contrato da API:** após alterar rotas ou schemas, regenere com `python ../scripts/export_api_reference.py` e confira com `--check`.
 - **Backup e atualização:** siga `docs/release-candidate.md` (`pg_dump -Fc`, cópia dos artefatos, ensaio de restauração em banco vazio).
 - **Diagnóstico:** `docker compose logs -f api`, `GET /health/ready`, `python -m app.cli check-db` e a aba Operações (auditoria).
-- **Limites conhecidos:** uma API por banco, sem alta disponibilidade ou execução distribuída; CPU do alvo não é medida; os ensaios curtos registrados comprovam integração, não superioridade da IA.
+- **Limites conhecidos:** uma API por banco, sem alta disponibilidade ou execução distribuída; a CPU medida é a do gerador, não a do alvo; os resultados da Sprint 12 vêm de um alvo de laboratório e não representam a capacidade de produção de outros sistemas.

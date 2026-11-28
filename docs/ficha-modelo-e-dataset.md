@@ -1,7 +1,7 @@
 # Ficha do modelo e descrição do conjunto de dados
 
 Documento exigido pelo RNF14. Descreve o `DegradationRiskModel` implementado em
-`backend/app/modules/intelligence/` na versão 1.0.0-rc.1. Os valores numéricos
+`backend/app/modules/intelligence/` na versão 1.0.0. Os valores numéricos
 de uma versão específica (métricas, hashes, contagens e limiar) ficam registrados
 na própria tabela `model_versions` e são exibidos em **Modelos locais**.
 
@@ -38,7 +38,7 @@ daquelas que geraram os dados ou substituir monitoramento real.
 | `latency_p50_ms`, `latency_p95_ms`, `latency_p99_ms` | ms | Percentis da janela (relógio monotônico do event loop) |
 | `error_rate` | 0–1 | Erros e timeouts sobre o total |
 | `timeout_count` | contagem | Timeouts da janela |
-| `cpu_percent` | % | **Ainda não medido: registrado como 0** (ver pendências) |
+| `cpu_percent` | % | CPU do processo gerador na janela (`process_time` ÷ tempo de parede ÷ núcleos), desde a versão 1.0.0 |
 | `memory_mb` | MB | Pico de memória residente do processo gerador (`ru_maxrss`) |
 | `throughput_trend`, `latency_p95_trend`, `error_rate_trend` | diferença | Variação em relação à janela anterior |
 
@@ -76,7 +76,7 @@ A latência de cada inferência é gravada em `risk_predictions.inference_latenc
 ## Limitações e riscos
 
 - Os dados vêm de alvos locais e ensaios curtos; o modelo não generaliza para outras aplicações sem nova coleta.
-- `cpu_percent` constante em 0 não contribui para a previsão.
+- `cpu_percent` mede o processo do LoadForge, não o alvo; modelos treinados antes da 1.0.0 viam esse valor sempre como 0.
 - Ainda não há campanha com modelo aprovado e repetições suficientes para medir antecedência e ganho em relação às regras.
 - O hash garante integridade em relação ao registro; não torna seguro um arquivo joblib de terceiros.
 

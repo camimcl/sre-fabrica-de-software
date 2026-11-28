@@ -6,7 +6,7 @@ O **LoadForge — Stress and Resilience Evaluator** é uma aplicação web para 
 
 O diferencial do LoadForge é o **controle adaptativo da carga**. Durante o teste, a cada janela de cerca de dois segundos, o sistema pode aumentar, manter ou reduzir o número de requisições simultâneas. Essa decisão pode ser tomada por regras fixas ou com apoio de um modelo de inteligência artificial treinado localmente, que estima o risco de a aplicação se degradar nas próximas janelas. Nenhum dado é enviado a serviços externos de IA.
 
-Este manual descreve a versão **1.0.0-rc.1** e foi escrito para quem vai usar o sistema, sem exigir conhecimento do código.
+Este manual descreve a versão **1.0.0** e foi escrito para quem vai usar o sistema, sem exigir conhecimento do código.
 
 ## Público-alvo
 
