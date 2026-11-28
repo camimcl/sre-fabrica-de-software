@@ -36,6 +36,8 @@ services:
         value: /tmp/loadforge-models
       - key: LOADFORGE_MANAGED_RUNTIME
         value: "1"
+      - key: LOADFORGE_LOCK_WAIT_SECONDS
+        value: "180"
       - key: LOADFORGE_BOOTSTRAP_QA_EMAIL
         value: qa.grupo21@loadforge.dev
       - key: LOADFORGE_BOOTSTRAP_QA_PASSWORD

@@ -3,6 +3,7 @@ import asyncio
 from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timezone
 import os
+import time
 
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
@@ -23,8 +24,15 @@ def runtime_owner(engine):
     if engine.dialect.name != 'postgresql':
         raise RuntimeError('Managed execution runtime requires PostgreSQL')
     with engine.connect() as connection:
-        acquired = connection.scalar(text('SELECT pg_try_advisory_lock(:key)'), {'key': RUNTIME_LOCK})
-        connection.commit()
+        # Em plataformas que sobem a instância nova antes de encerrar a antiga (ex.: Render),
+        # LOADFORGE_LOCK_WAIT_SECONDS permite aguardar a liberação do banco. Padrão: não esperar.
+        deadline = time.monotonic() + float(os.getenv('LOADFORGE_LOCK_WAIT_SECONDS', '0'))
+        while True:
+            acquired = connection.scalar(text('SELECT pg_try_advisory_lock(:key)'), {'key': RUNTIME_LOCK})
+            connection.commit()
+            if acquired or time.monotonic() >= deadline:
+                break
+            time.sleep(2)
         if not acquired:
             raise RuntimeError('Another LoadForge API owns this database; use exactly one API worker')
         try:
