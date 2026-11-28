@@ -47,9 +47,16 @@ $credFile = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'loadforge-c
 if (Test-Path $credFile) { $email, $password = Get-Content $credFile | Select-Object -First 2 }
 else {
   $email = 'qa.grupo21@loadforge.dev'; $password = New-Secret 20
-  Get-Content (Join-Path $PSScriptRoot 'create_qa.py') | docker compose exec -T -e "LF_PW=$password" -e "LF_EMAIL=$email" api python - | Out-Host
-  if ($LASTEXITCODE -eq 0) { Set-Content -Encoding ascii $credFile @($email, $password) }
-  else { $status.erro = 'Falha ao criar a conta QA (veja a saida acima). Se ja existir QA, crie loadforge-credenciais-locais.txt (email e senha) em Documentos'; Save-Status; Stop-Transcript; exit 1 }
+  $body = @{ full_name = 'QA Grupo 21'; email = $email; password = $password } | ConvertTo-Json
+  try {
+    Invoke-RestMethod -Method Post -Uri "http://127.0.0.1:$($envMap['API_PORT'])/auth/register" -ContentType 'application/json' -Body $body | Out-Null
+    docker compose exec -T db psql -U $envMap['POSTGRES_USER'] -d $envMap['POSTGRES_DB'] -c "update users set role='QA' where email='$email'"
+    Set-Content -Encoding ascii $credFile @($email, $password)
+    Write-Host "Conta QA criada: $email (senha em $credFile)"
+  } catch {
+    $status.erro = "Falha ao criar a conta QA: $($_.Exception.Message)"; Save-Status; Stop-Transcript; exit 1
+  }
+}
 }
 
 Write-Host '== 4. Alvo de laboratorio'
