@@ -70,7 +70,7 @@ https://github.com/camimcl/sre-fabrica-de-software
 
 ## 7. Planejamento e andamento dos dois vídeos
 
-Roteiros, cenas, tempos e legendas em `docs/planejamento-videos.md`: vídeo 16:9 de até 10 min (apresentação do projeto, demonstração e IA) e vídeo 9:16 para Instagram marcando @pryscillabgoncalves e @antenorparnaiba.
+Roteiros, cenas, tempos e legendas em `docs/planejamento-videos.md`: vídeo 16:9 de até 10 min (apresentação do projeto, demonstração e IA) e vídeo 9:16 para Instagram marcando @pryscillabgoncalves e @antenorparnaiba. Os vídeos não mostram a equipe na câmera: apenas o produto funcionando (gravação de tela), com narração em off e cartelas de texto.
 
 **Andamento:** roteiros e planejamento prontos; gravação, edição e publicação **pendentes** (a cargo do grupo).
 
