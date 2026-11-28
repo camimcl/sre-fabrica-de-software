@@ -43,7 +43,7 @@ $status.check_db = $LASTEXITCODE
 $net = docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}' loadforge-api
 
 Write-Host '== 3. Conta QA local'
-$credFile = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'loadforge-credenciais-locais.txt'
+$credFile = Join-Path (Split-Path -Parent $root) 'loadforge-credenciais-locais.txt'
 if (Test-Path $credFile) { $email, $password = Get-Content $credFile | Select-Object -First 2 }
 else {
   $email = 'qa.grupo21@loadforge.dev'; $password = New-Secret 20
@@ -56,7 +56,6 @@ else {
   } catch {
     $status.erro = "Falha ao criar a conta QA: $($_.Exception.Message)"; Save-Status; Stop-Transcript; exit 1
   }
-}
 }
 
 Write-Host '== 4. Alvo de laboratorio'
