@@ -17,7 +17,6 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     dockerCommand: sh ./start-render.sh
-    healthCheckPath: /health/ready
     envVars:
       - key: PORT
         value: "10000"
