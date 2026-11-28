@@ -1,0 +1,32 @@
+{
+  "totals": {
+    "executions": 17,
+    "scenarios": 3,
+    "endpoints": 1,
+    "comparisons": 1
+  },
+  "executions_by_status": {
+    "PENDING": 0,
+    "RUNNING": 0,
+    "COMPLETED": 17,
+    "CANCELLED": 0,
+    "FAILED": 0
+  },
+  "executions_by_strategy": {
+    "FIXED": 11,
+    "RULES": 3,
+    "AI_HYBRID": 3
+  },
+  "completion_rate": 1.0,
+  "performance": {
+    "avg_throughput_rps": 285.5334,
+    "avg_latency_p95_ms": 66.156,
+    "avg_error_rate": 0.0
+  },
+  "timeseries_executions_per_day": [
+    {
+      "day": "2026-11-28",
+      "count": 17
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+2026-11-28T19:58:37+00:00 login QA ok
+2026-11-28T19:58:37+00:00 projeto eb28c654-3640-4bd5-8950-f58c94964af7 com endpoint e 3 cenários
+2026-11-28T19:59:20+00:00 execução FIXED e66a5201 COMPLETED janelas=20 p95_médio=74.3 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:00:02+00:00 execução FIXED 20c77311 COMPLETED janelas=20 p95_médio=74.1 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:00:44+00:00 execução FIXED 320a433f COMPLETED janelas=20 p95_médio=74.7 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:01:26+00:00 execução FIXED ffc49493 COMPLETED janelas=20 p95_médio=74.5 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:02:08+00:00 execução FIXED 61848458 COMPLETED janelas=20 p95_médio=74.2 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:02:50+00:00 execução FIXED 33dcab86 COMPLETED janelas=20 p95_médio=74.2 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:03:32+00:00 execução FIXED e169b12c COMPLETED janelas=20 p95_médio=74.5 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:04:15+00:00 execução FIXED f03a525c COMPLETED janelas=20 p95_médio=74.1 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:04:15+00:00 modelo lf-20261128200415223254 random-forest recall=1.00000 f1=1.00000 acurácia=1.00000 amostras=112
+2026-11-28T20:04:15+00:00 modelo aprovado: lf-20261128200415223254
+2026-11-28T20:04:57+00:00 execução FIXED 983af428 COMPLETED janelas=20 p95_médio=74.2 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:05:39+00:00 execução RULES d41afa0c COMPLETED janelas=20 p95_médio=57.9 acima_do_limite=0 previsões_IA=0
+2026-11-28T20:06:21+00:00 execução AI_HYBRID e01df47c COMPLETED janelas=20 p95_médio=44.2 acima_do_limite=0 previsões_IA=20
+2026-11-28T20:07:03+00:00 execução FIXED 8f6e4e65 COMPLETED janelas=20 p95_médio=74.4 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:07:45+00:00 execução RULES cfa894ab COMPLETED janelas=20 p95_médio=57.6 acima_do_limite=0 previsões_IA=0
+2026-11-28T20:08:28+00:00 execução AI_HYBRID fda4a6ac COMPLETED janelas=20 p95_médio=44.6 acima_do_limite=0 previsões_IA=20
+2026-11-28T20:09:10+00:00 execução FIXED 7b13d07d COMPLETED janelas=20 p95_médio=74.3 acima_do_limite=8 previsões_IA=0
+2026-11-28T20:09:52+00:00 execução RULES 826aea62 COMPLETED janelas=20 p95_médio=57.5 acima_do_limite=0 previsões_IA=0
+2026-11-28T20:10:34+00:00 execução AI_HYBRID 94514ffd COMPLETED janelas=20 p95_médio=45.4 acima_do_limite=0 previsões_IA=20
+2026-11-28T20:10:34+00:00 roteiro concluído com sucesso

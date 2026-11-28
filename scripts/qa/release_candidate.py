@@ -65,7 +65,7 @@ def main(skip_restart=False):
         raise AssertionError(f'Execution did not reach {status}')
 
     login(values['qa_email'], values['qa_password'])
-    assert request('GET', '/openapi.json').json()['info']['version'] == '1.0.0-rc.1'
+    assert request('GET', '/openapi.json').json()['info']['version'] == '1.0.0'
     request('GET', '/docs')
     request('GET', '/redoc')
     checked('RC version, Swagger and ReDoc available over HTTP')

@@ -60,3 +60,12 @@ ganho experimental sem evidência. Consulte o [plano](plano-sprint-10.md), o
 ## Sprint 09 - prazo 07/11/2026
 
 Verificação registrada em 06/11: 167 testes backend, 11 frontend, 17 verificações integradas e dois retestes de concorrência de interface aprovados; quatro defeitos corrigidos, documentação atualizada e entrega incremental. Alterações organizadas localmente por tarefa. Consulte [relatório](relatorio-sprint-09.md) e [divisão](plano-sprint-09.md).
+
+## Sprint 11 - documentação final e organização da entrega
+
+Prazo da atividade: 21/11/2026. A Sprint 11 da disciplina foi dedicada à
+documentação final: Manual do Usuário, Manual Técnico, consolidação da
+documentação produzida nas sprints, revisão completa do código e organização do
+repositório. A campanha experimental com modelo aprovado (prevista no plano
+inicial para esta etapa) permanece como próximo passo antes da entrega final de
+05/12 e não é declarada concluída. Consulte o [relatório](relatorio-sprint-11.md).

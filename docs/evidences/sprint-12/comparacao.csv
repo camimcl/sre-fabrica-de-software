@@ -1,0 +1,4 @@
+strategy,runs,throughput_rps_mean,latency_p95_ms_mean,error_rate_mean,compliance_rate_mean
+FIXED,3,285.0905,74.33333,0.0,0.6
+RULES,3,285.52193,57.65,0.0,1.0
+AI_HYBRID,3,285.38393,44.71667,0.0,1.0

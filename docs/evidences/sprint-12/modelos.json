@@ -1,0 +1,17 @@
+[
+  {
+    "id": "2058ab25-e60f-47a6-a8c2-009499cf680c",
+    "version": "lf-20261128200415223254",
+    "algorithm": "random-forest",
+    "status": "APPROVED",
+    "precision_score": "1.00000",
+    "recall_score": "1.00000",
+    "f1_score": "1.00000",
+    "accuracy_score": "1.00000",
+    "training_sample_count": 112,
+    "training_dataset_hash": "f77a0ac268e3c7eb0ba4735a3bee9ee25eac3e9ece45ad31affc9e32bb71f6bf",
+    "artifact_sha256": "c05c764c7069e5c03280836b71e0cb8a438efdef5e6559586edda521d9507046",
+    "notes": "{\"decision_threshold\": 0.8, \"evaluated\": {\"logistic-regression\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.5}, \"random-forest\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.8}}, \"prediction_horizon\": {\"kind\": \"future_windows\", \"nominal_seconds\": 10, \"observed_max_seconds\": 10.52546, \"observed_min_seconds\": 10.127371, \"window_count\": 5}, \"purged_samples\": 10, \"recall_target\": 0.8, \"recall_target_met\": true, \"split\": \"chronological-60-20-20-purged\", \"test_metrics\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.8}, \"test_samples\": 23, \"train_samples\": 62, \"validation_samples\": 17}",
+    "created_at": "2026-11-28T20:04:15.071567Z"
+  }
+]

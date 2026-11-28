@@ -1,0 +1,512 @@
+{
+  "project_id": "eb28c654-3640-4bd5-8950-f58c94964af7",
+  "load": {
+    "duration_seconds": 40,
+    "initial_concurrency": 2,
+    "max_concurrency": 40,
+    "ramp_up_per_window": 2,
+    "timeout_ms": 2000,
+    "p95_limit_ms": 80,
+    "error_rate_limit": 0.05
+  },
+  "training": [
+    {
+      "id": "e66a5201-37c0-4698-b7f2-f475f98a2baa",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11409,
+      "p95_mean_ms": 74.3,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "20c77311-80e4-4f50-9cda-ac86cc0f9435",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11412,
+      "p95_mean_ms": 74.1,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "320a433f-0320-44c1-be21-f9defed7ba86",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11411,
+      "p95_mean_ms": 74.7,
+      "p95_max_ms": 127.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "ffc49493-8043-4efb-b919-4b5fc2bb57a4",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11411,
+      "p95_mean_ms": 74.5,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "61848458-70aa-4df3-8926-2d7eebe2ccc1",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11424,
+      "p95_mean_ms": 74.2,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "33dcab86-9b3a-4777-81e5-464100ecc349",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11411,
+      "p95_mean_ms": 74.2,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "e169b12c-105d-4c5d-8d44-685c756555ad",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11421,
+      "p95_mean_ms": 74.5,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "f03a525c-9b89-4d50-9a37-5fbc24751a3f",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11393,
+      "p95_mean_ms": 74.1,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    }
+  ],
+  "comparison_runs": [
+    {
+      "id": "983af428-ee54-4fb1-bb20-02f699968d75",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11395,
+      "p95_mean_ms": 74.2,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "d41afa0c-d081-4b6c-a1b6-a68394c7b1fa",
+      "strategy": "RULES",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11373,
+      "p95_mean_ms": 57.9,
+      "p95_max_ms": 72.0,
+      "windows_over_p95_limit": 0,
+      "max_concurrency": 18,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 8,
+        "HOLD": 12,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "e01df47c-3b17-4ee1-ad91-b34d1e99f5f8",
+      "strategy": "AI_HYBRID",
+      "status": "COMPLETED",
+      "model_version_id": "2058ab25-e60f-47a6-a8c2-009499cf680c",
+      "windows": 20,
+      "requests": 11352,
+      "p95_mean_ms": 44.2,
+      "p95_max_ms": 52.0,
+      "windows_over_p95_limit": 0,
+      "max_concurrency": 16,
+      "ai_predictions": 20,
+      "decisions": {
+        "INCREASE": 15,
+        "HOLD": 0,
+        "DECREASE": 5
+      }
+    },
+    {
+      "id": "8f6e4e65-8d3d-4a5e-8c9b-78de1df974cd",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11401,
+      "p95_mean_ms": 74.4,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "cfa894ab-4a51-4388-bf78-6085476f362e",
+      "strategy": "RULES",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11387,
+      "p95_mean_ms": 57.6,
+      "p95_max_ms": 74.0,
+      "windows_over_p95_limit": 0,
+      "max_concurrency": 18,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 8,
+        "HOLD": 12,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "fda4a6ac-f6aa-46db-9863-a3bc93a01d7b",
+      "strategy": "AI_HYBRID",
+      "status": "COMPLETED",
+      "model_version_id": "2058ab25-e60f-47a6-a8c2-009499cf680c",
+      "windows": 20,
+      "requests": 11358,
+      "p95_mean_ms": 44.6,
+      "p95_max_ms": 55.0,
+      "windows_over_p95_limit": 0,
+      "max_concurrency": 16,
+      "ai_predictions": 20,
+      "decisions": {
+        "INCREASE": 15,
+        "HOLD": 1,
+        "DECREASE": 4
+      }
+    },
+    {
+      "id": "7b13d07d-5c41-4814-a37e-319813ada82f",
+      "strategy": "FIXED",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11416,
+      "p95_mean_ms": 74.3,
+      "p95_max_ms": 126.0,
+      "windows_over_p95_limit": 8,
+      "max_concurrency": 40,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 0,
+        "HOLD": 0,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "826aea62-1b44-44e2-b794-e159b2839fc2",
+      "strategy": "RULES",
+      "status": "COMPLETED",
+      "model_version_id": null,
+      "windows": 20,
+      "requests": 11373,
+      "p95_mean_ms": 57.5,
+      "p95_max_ms": 72.0,
+      "windows_over_p95_limit": 0,
+      "max_concurrency": 18,
+      "ai_predictions": 0,
+      "decisions": {
+        "INCREASE": 8,
+        "HOLD": 12,
+        "DECREASE": 0
+      }
+    },
+    {
+      "id": "94514ffd-b0b9-4687-9400-a205949e6475",
+      "strategy": "AI_HYBRID",
+      "status": "COMPLETED",
+      "model_version_id": "2058ab25-e60f-47a6-a8c2-009499cf680c",
+      "windows": 20,
+      "requests": 11352,
+      "p95_mean_ms": 45.4,
+      "p95_max_ms": 70.0,
+      "windows_over_p95_limit": 0,
+      "max_concurrency": 16,
+      "ai_predictions": 20,
+      "decisions": {
+        "INCREASE": 15,
+        "HOLD": 0,
+        "DECREASE": 5
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "2058ab25-e60f-47a6-a8c2-009499cf680c",
+      "version": "lf-20261128200415223254",
+      "algorithm": "random-forest",
+      "status": "CANDIDATE",
+      "precision_score": "1.00000",
+      "recall_score": "1.00000",
+      "f1_score": "1.00000",
+      "accuracy_score": "1.00000",
+      "training_sample_count": 112,
+      "training_dataset_hash": "f77a0ac268e3c7eb0ba4735a3bee9ee25eac3e9ece45ad31affc9e32bb71f6bf",
+      "artifact_sha256": "c05c764c7069e5c03280836b71e0cb8a438efdef5e6559586edda521d9507046",
+      "notes": "{\"decision_threshold\": 0.8, \"evaluated\": {\"logistic-regression\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.5}, \"random-forest\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.8}}, \"prediction_horizon\": {\"kind\": \"future_windows\", \"nominal_seconds\": 10, \"observed_max_seconds\": 10.52546, \"observed_min_seconds\": 10.127371, \"window_count\": 5}, \"purged_samples\": 10, \"recall_target\": 0.8, \"recall_target_met\": true, \"split\": \"chronological-60-20-20-purged\", \"test_metrics\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.8}, \"test_samples\": 23, \"train_samples\": 62, \"validation_samples\": 17}",
+      "created_at": "2026-11-28T20:04:15.071567Z"
+    }
+  ],
+  "approved_model": {
+    "id": "2058ab25-e60f-47a6-a8c2-009499cf680c",
+    "version": "lf-20261128200415223254",
+    "algorithm": "random-forest",
+    "status": "APPROVED",
+    "precision_score": "1.00000",
+    "recall_score": "1.00000",
+    "f1_score": "1.00000",
+    "accuracy_score": "1.00000",
+    "training_sample_count": 112,
+    "training_dataset_hash": "f77a0ac268e3c7eb0ba4735a3bee9ee25eac3e9ece45ad31affc9e32bb71f6bf",
+    "artifact_sha256": "c05c764c7069e5c03280836b71e0cb8a438efdef5e6559586edda521d9507046",
+    "notes": "{\"decision_threshold\": 0.8, \"evaluated\": {\"logistic-regression\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.5}, \"random-forest\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.8}}, \"prediction_horizon\": {\"kind\": \"future_windows\", \"nominal_seconds\": 10, \"observed_max_seconds\": 10.52546, \"observed_min_seconds\": 10.127371, \"window_count\": 5}, \"purged_samples\": 10, \"recall_target\": 0.8, \"recall_target_met\": true, \"split\": \"chronological-60-20-20-purged\", \"test_metrics\": {\"accuracy\": 1.0, \"f1\": 1.0, \"false_positives\": 0, \"precision\": 1.0, \"recall\": 1.0, \"recall_target_met\": true, \"threshold\": 0.8}, \"test_samples\": 23, \"train_samples\": 62, \"validation_samples\": 17}",
+    "created_at": "2026-11-28T20:04:15.071567Z"
+  },
+  "comparison": {
+    "id": "e1dd02b6-2f97-4e17-9f77-21f1725d082a",
+    "project_id": "eb28c654-3640-4bd5-8950-f58c94964af7",
+    "created_by": "e3d9d681-b53c-4972-8f01-3059e54614bc",
+    "name": "Sprint 12 - Fixa x Regras x IA híbrida (modelo aprovado)",
+    "repetitions_per_strategy": 3,
+    "conditions_fingerprint": "a1e3712bd49ea8eab875eed7921ad123f1d740ed892a68093abcc55b37d8e4ab",
+    "conditions": {
+      "duration_seconds": 40,
+      "error_rate_limit": "0.05000",
+      "initial_concurrency": 2,
+      "max_concurrency": 40,
+      "p95_limit_ms": 80,
+      "ramp_up_per_window": 2,
+      "target": {
+        "base_url": "http://loadforge-target:8080/capacity",
+        "endpoint_id": "56529579-26ea-45ea-aa7f-f4301db3eca7",
+        "http_method": "GET",
+        "window_duration_ms": 2000
+      },
+      "timeout_ms": 2000
+    },
+    "results": {
+      "AI_HYBRID": {
+        "compliance_rate": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "standard_deviation": 0.0
+        },
+        "error_rate": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "standard_deviation": 0.0
+        },
+        "latency_p95_ms": {
+          "maximum": 45.35,
+          "mean": 44.71667,
+          "minimum": 44.2,
+          "standard_deviation": 0.47668
+        },
+        "peak_concurrency": 16,
+        "runs": 3,
+        "successful_requests": 34062,
+        "throughput_rps": {
+          "maximum": 285.4414,
+          "mean": 285.38393,
+          "minimum": 285.3265,
+          "standard_deviation": 0.04691
+        },
+        "timeouts": 0,
+        "total_requests": 34062
+      },
+      "FIXED": {
+        "compliance_rate": {
+          "maximum": 0.6,
+          "mean": 0.6,
+          "minimum": 0.6,
+          "standard_deviation": 0.0
+        },
+        "error_rate": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "standard_deviation": 0.0
+        },
+        "latency_p95_ms": {
+          "maximum": 74.4,
+          "mean": 74.33333,
+          "minimum": 74.25,
+          "standard_deviation": 0.06236
+        },
+        "peak_concurrency": 40,
+        "runs": 3,
+        "successful_requests": 34212,
+        "throughput_rps": {
+          "maximum": 285.4214,
+          "mean": 285.0905,
+          "minimum": 284.875,
+          "standard_deviation": 0.23752
+        },
+        "timeouts": 0,
+        "total_requests": 34212
+      },
+      "RULES": {
+        "compliance_rate": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "standard_deviation": 0.0
+        },
+        "error_rate": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "standard_deviation": 0.0
+        },
+        "latency_p95_ms": {
+          "maximum": 57.85,
+          "mean": 57.65,
+          "minimum": 57.5,
+          "standard_deviation": 0.1472
+        },
+        "peak_concurrency": 18,
+        "runs": 3,
+        "successful_requests": 34133,
+        "throughput_rps": {
+          "maximum": 285.8111,
+          "mean": 285.52193,
+          "minimum": 285.3308,
+          "standard_deviation": 0.20797
+        },
+        "timeouts": 0,
+        "total_requests": 34133
+      },
+      "ai_evidence": {
+        "fallback_windows": 0,
+        "inference_windows": 60,
+        "model_version_ids": [
+          "2058ab25-e60f-47a6-a8c2-009499cf680c"
+        ],
+        "unverified_windows": 0,
+        "windows": 60
+      },
+      "comparisons": {
+        "AI_HYBRID_vs_FIXED": {
+          "error_rate_change_percent": null,
+          "latency_p95_change_percent": -39.843,
+          "throughput_change_percent": 0.103
+        },
+        "AI_HYBRID_vs_RULES": {
+          "error_rate_change_percent": null,
+          "latency_p95_change_percent": -22.434,
+          "throughput_change_percent": -0.048
+        }
+      },
+      "metric_definitions": {
+        "latency_p95_ms": "Mean of per-window P95 values per execution, then statistics across repetitions; not a global P95.",
+        "standard_deviation": "Population standard deviation of the selected repetitions.",
+        "throughput_rps": "Requests divided by observed metric-window duration; excludes time between windows."
+      },
+      "warnings": []
+    },
+    "conclusion": "Descriptive comparison generated from equivalent repeated executions. Positive throughput deltas favor AI_HYBRID; negative latency and error deltas favor AI_HYBRID. Dispersion is reported and no statistical significance or production generalization is implied.",
+    "execution_ids": [
+      "983af428-ee54-4fb1-bb20-02f699968d75",
+      "8f6e4e65-8d3d-4a5e-8c9b-78de1df974cd",
+      "7b13d07d-5c41-4814-a37e-319813ada82f",
+      "d41afa0c-d081-4b6c-a1b6-a68394c7b1fa",
+      "cfa894ab-4a51-4388-bf78-6085476f362e",
+      "826aea62-1b44-44e2-b794-e159b2839fc2",
+      "e01df47c-3b17-4ee1-ad91-b34d1e99f5f8",
+      "fda4a6ac-f6aa-46db-9863-a3bc93a01d7b",
+      "94514ffd-b0b9-4687-9400-a205949e6475"
+    ],
+    "generated_at": "2026-11-28T20:10:34.556808Z"
+  }
+}

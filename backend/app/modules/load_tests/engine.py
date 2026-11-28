@@ -7,6 +7,8 @@ writes use the existing synchronous Session executed off the event loop via
 
 import asyncio
 import math
+import os
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -33,7 +35,7 @@ from app.modules.intelligence.dataset import features_from_window
 from app.modules.intelligence.models import ModelVersion, RiskPrediction
 from app.modules.intelligence.predictor import SklearnRiskPredictor
 from app.modules.load_tests.models import TestExecution
-from app.modules.load_tests.target import WINDOW_DURATION_MS, resolve_execution_target
+from app.modules.load_tests.target import WINDOW_DURATION_MS, resolve_execution_target  # noqa: F401 - reexportado para os testes do motor
 from app.modules.metrics.models import MetricWindow
 
 
@@ -50,6 +52,8 @@ class WindowAggregator:
     request_count: int = 0
     success_count: int = 0
     timeout_count: int = 0
+    cpu_started: float = field(default_factory=time.process_time)
+    wall_started: float = field(default_factory=time.perf_counter)
 
     def add(self, outcome: RequestOutcome) -> None:
         self.request_count += 1
@@ -101,14 +105,23 @@ class WindowAggregator:
             "latency_p95_ms": round(Decimal(self._percentile(95)), 3),
             "latency_p99_ms": round(Decimal(self._percentile(99)), 3),
             "error_rate": self.error_rate(),
-            "cpu_percent": _local_cpu_percent(),
+            "cpu_percent": _local_cpu_percent(self.cpu_started, self.wall_started),
             "memory_mb": _local_memory_mb(),
         }
 
 
-def _local_cpu_percent() -> Decimal:
-    # Phase B (enxuta): target CPU is out of scope; use 0 as documented fallback.
-    return Decimal("0")
+def _local_cpu_percent(cpu_started: float, wall_started: float) -> Decimal:
+    """CPU do processo gerador durante a janela, em % da capacidade total da máquina.
+
+    A CPU do alvo continua fora do escopo; aqui mede-se o próprio LoadForge
+    (process_time / tempo de parede / núcleos), limitado a 0-100.
+    """
+    wall = time.perf_counter() - wall_started
+    if wall <= 0:
+        return Decimal("0")
+    used = max(0.0, time.process_time() - cpu_started)
+    percent = used / wall / (os.cpu_count() or 1) * 100
+    return round(Decimal(str(min(100.0, percent))), 2)
 
 
 def _local_memory_mb() -> Decimal:

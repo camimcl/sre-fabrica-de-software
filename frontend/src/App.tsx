@@ -73,7 +73,7 @@ export default function App() {
   const viewCopy: Record<View, { eyebrow: string, title: string, description: string }> = {
     projects: { eyebrow: 'Configuração', title: 'Projetos e endpoints', description: 'Organize os alvos autorizados antes de executar qualquer carga.' },
     tests: { eyebrow: 'Operação', title: 'Cenários e controle adaptativo', description: 'Execute carga, acompanhe métricas e administre o modelo local.' },
-    reports: { eyebrow: 'Evidências', title: 'Histórico e relatórios', description: 'Meça e compare FIXED, RULES e AI_HYBRID em condições equivalentes.' },
+    reports: { eyebrow: 'Evidências', title: 'Histórico e relatórios', description: 'Meça e compare as estratégias Fixa, Regras e IA híbrida em condições equivalentes.' },
     dashboard: { eyebrow: 'Acompanhamento', title: 'Dashboard e auditoria', description: 'Indicadores reais, consultas com filtros, exportação e histórico de operações.' },
     users: { eyebrow: 'Administração', title: 'Usuários e acesso', description: 'Gerencie perfis e permissões do ambiente.' },
   }
@@ -311,7 +311,7 @@ export default function App() {
   return (
     <div className="shell">
       <header className="topbar">
-        <div className="brand"><span className="brand-mark">LF</span><div><strong>LoadForge</strong><small>Release Candidate · 1.0.0-rc.1</small></div></div>
+        <div className="brand"><span className="brand-mark">LF</span><div><strong>LoadForge</strong><small>Versão final · 1.0.0</small></div></div>
         {user && <nav className="main-nav" aria-label="Navegação principal">
           <button className={activeView === 'projects' ? 'active' : ''} onClick={() => setActiveView('projects')}>Projetos</button>
           <button className={activeView === 'tests' ? 'active' : ''} onClick={() => setActiveView('tests')}>Execuções</button>

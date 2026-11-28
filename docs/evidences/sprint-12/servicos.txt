@@ -1,0 +1,4 @@
+﻿NAME                 IMAGE                              COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+loadforge-api        sre-fabrica-de-software-api        "sh -c 'alembic upgrÔÇª"   api        8 seconds ago    Up 6 seconds (healthy)    127.0.0.1:8000->8000/tcp
+loadforge-db         postgres:16-alpine                 "docker-entrypoint.sÔÇª"   db         10 minutes ago   Up 10 minutes (healthy)   127.0.0.1:55432->5432/tcp
+loadforge-frontend   sre-fabrica-de-software-frontend   "/docker-entrypoint.ÔÇª"   frontend   7 seconds ago    Up Less than a second     127.0.0.1:5173->80/tcp

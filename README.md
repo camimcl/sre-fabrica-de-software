@@ -4,11 +4,12 @@ Plataforma web para planejamento, execução e análise de testes de carga contr
 
 Projeto Integrador de Fábrica de Software e Tópicos Avançados da UNINASSAU, turma 2026.2.
 
-**Versão candidata: 1.0.0-rc.1 (Sprint 10).** Repositório oficial:
+**Versão final: 1.0.0 (Code Freeze da Sprint 12, tag `v1.0.0`).** Repositório oficial:
 [camimcl/sre-fabrica-de-software](https://github.com/camimcl/sre-fabrica-de-software).
-Consulte o [guia da RC](docs/release-candidate.md), a
-[referência completa da API](docs/api/README.md) e o
-[relatório de verificação](docs/relatorio-sprint-10.md).
+Consulte o [Manual do Usuário](docs/manual-usuario.md), o
+[Manual Técnico](docs/manual-tecnico.md), o [guia da RC](docs/release-candidate.md),
+a [referência completa da API](docs/api/README.md), o
+[relatório da Sprint 12](docs/relatorio-sprint-12.md) e o [CHANGELOG](CHANGELOG.md).
 
 ## Problema
 
@@ -96,31 +97,37 @@ Os diagramas técnicos foram organizados com um caminho principal da esquerda pa
 ```text
 backend/
   app/
-    api/
-    core/
-    db/
+    main.py, runtime.py, cli.py, api_documentation.py
+    core/            configuração, segurança, URL do banco e filtros
+    db/              base ORM, sessão, tipos e validador do esquema
     modules/
-      auth/
-      projects/
-      load_tests/
-      metrics/
-      intelligence/
-      control/
-  migrations/
+      auth/          cadastro, login e usuários
+      projects/      projetos e endpoints autorizados
+      load_tests/    cenários, execuções e motor de carga
+      metrics/       janelas de métricas
+      intelligence/  dataset, treino, versionamento e predição
+      control/       controlador adaptativo por regras e risco
+      reports/       relatórios e comparações
+      dashboard/     indicadores agregados
+      exports/       CSV e PDF
+      audit/         trilha de operações
+  migrations/        7 migrations Alembic (head 20261020_0007)
   tests/
 frontend/
-  src/
-    App.tsx
-    SprintFivePanel.tsx
-    SprintSixReportsPanel.tsx
+  src/               App.tsx e painéis de execução, relatórios e dashboard
+  tests/
 database/
   schema.sql
   seeds/
 docs/
-  architecture/
-  diagrams/
-  prototypes/
-  relatorio-sprint-02.md
+  manual-usuario.md
+  manual-tecnico.md
+  api/               guia, referência e contrato OpenAPI
+  architecture/      ADRs
+  diagrams/          fontes Mermaid e exportações
+  evidences/         evidências por sprint
+  relatorio-sprint-02.md ... relatorio-sprint-11.md
+scripts/             referência da API, diagramas e laboratório de QA
 docker-compose.yml
 .env.example
 ```
@@ -151,6 +158,13 @@ O terceiro módulo funcional reúne histórico, relatórios por execução e com
 
 O treinamento também passou a calibrar o limiar no conjunto de validação com prioridade para a meta de recall `0,80`; candidatos abaixo da meta não podem ser aprovados. O resultado histórico de recall `0,70370` continua documentado, sem ser reescrito. O [cronograma revisado](docs/cronograma-sprints.md), o [Relatório Técnico da Sprint 06](docs/relatorio-sprint-06.md) e o [índice de evidências](docs/evidences/sprint-06/README.md) registram o método, as limitações e a rastreabilidade.
 
+## Sprint 07
+
+Dashboard com indicadores reais, consultas com pesquisa, filtros por período,
+situação e estratégia, paginação, exportação CSV/PDF de execuções e comparações e
+histórico de operações (auditoria). Consulte o
+[Relatório Técnico da Sprint 07](docs/relatorio-sprint-07.md).
+
 ## Sprint 08
 
 A versão 0.8.0 consolida os módulos, completa edição/exclusão de cenários e
@@ -171,7 +185,35 @@ Python 3.11/3.12; os testes do frontend usam Node 22.18+ ou 24 (`npm test`).
 
 Verificação em 06/11/2026: **167 testes backend com PostgreSQL, 11 testes frontend, 17 verificações do percurso integrado e dois retestes de respostas atrasadas aprovados**. A API reiniciada recuperou 11 execuções e uma comparação. Foram corrigidos quatro defeitos: consentimento coercível, erros HTTP nulos, contexto de endpoints e carregamento com período inválido.
 
-Consulte o [relatório técnico](docs/relatorio-sprint-09.md), o [registro de bugs](docs/bugs-sprint-09.md), as [evidências](docs/evidences/sprint-09/README.md), o [roteiro de execução](docs/qa-sprint-09.md) e o [plano/divisão](docs/plano-sprint-09.md). O [guia de contribuição](CONTRIBUTING.md) estabelece branches por tarefa e revisão por PR. Esta entrega local ainda depende de publicação autorizada. As metas experimentais de IA não são inferidas da comparação funcional com fallback.
+Consulte o [relatório técnico](docs/relatorio-sprint-09.md), o [registro de bugs](docs/bugs-sprint-09.md), as [evidências](docs/evidences/sprint-09/README.md), o [roteiro de execução](docs/qa-sprint-09.md) e o [plano/divisão](docs/plano-sprint-09.md). O [guia de contribuição](CONTRIBUTING.md) estabelece branches por tarefa e revisão por PR. As metas experimentais de IA não são inferidas da comparação funcional com fallback.
+
+## Sprint 10
+
+Release Candidate **1.0.0-rc.1**: encerramento seguro e recuperação de execuções
+após queda abrupta, validador `check-db` do esquema final, contrato OpenAPI com 50
+operações documentadas, interface com situações e estratégias em português e
+evidências com hashes. Verificação final (15/11/2026): 197 testes backend e 14
+frontend aprovados. Os PRs #22 a #30 foram integrados à `main`. Consulte o
+[relatório da Sprint 10](docs/relatorio-sprint-10.md) e a
+[revisão dos feedbacks](docs/revisao-feedback-sprint-10.md).
+
+## Sprint 11
+
+Documentação final e preparação da entrega: [Manual do Usuário](docs/manual-usuario.md),
+[Manual Técnico](docs/manual-tecnico.md), revisão completa do código e organização do
+repositório. O [relatório da Sprint 11](docs/relatorio-sprint-11.md) registra a
+revisão realizada, as correções, o índice da documentação consolidada e as pendências.
+
+## Sprint 12
+
+Versão final **1.0.0** com Code Freeze (tag `v1.0.0`): CPU do gerador medida por
+janela, modelo de IA treinado com dados reais e aprovado (recall ≥ 0,80),
+comparação Fixa × Regras × IA híbrida com o modelo ativo, planejamento dos vídeos e
+roteiro do ensaio. Para reproduzir tudo no Windows com Docker Desktop aberto, dê dois
+cliques em `scripts/sprint12/RODAR-SPRINT12.bat`. Consulte o
+[relatório da Sprint 12](docs/relatorio-sprint-12.md),
+o [planejamento dos vídeos](docs/planejamento-videos.md) e o
+[roteiro do ensaio](docs/ensaio-apresentacao.md).
 
 ## Como executar localmente com Docker
 
