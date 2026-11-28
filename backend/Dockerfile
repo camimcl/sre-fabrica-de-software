@@ -10,6 +10,7 @@ COPY requirements.lock ./
 COPY alembic.ini ./
 COPY app ./app
 COPY migrations ./migrations
+COPY start-render.sh ./start-render.sh
 
 RUN pip install --no-cache-dir --require-hashes -r requirements.lock
 
