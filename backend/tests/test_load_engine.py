@@ -7,6 +7,7 @@ SQLite engine, injected by monkeypatching get_engine in the engine module.
 
 import asyncio
 import json
+from decimal import Decimal
 import threading
 import time
 from collections.abc import Iterator
@@ -326,6 +327,16 @@ def test_aggregator_math() -> None:
     assert agg.success_count == 1
     assert agg.timeout_count == 1
     assert float(agg.error_rate()) == 0.5
+
+
+def test_window_cpu_percent_is_measured_and_bounded() -> None:
+    agg = load_engine.WindowAggregator()
+    deadline = load_engine.time.perf_counter() + 0.05
+    while load_engine.time.perf_counter() < deadline:
+        pass  # consome CPU de propósito
+    value = load_engine._local_cpu_percent(agg.cpu_started, agg.wall_started)
+    assert Decimal("0") < value <= Decimal("100")
+    assert load_engine._local_cpu_percent(0.0, load_engine.time.perf_counter() + 10) == Decimal("0")
 
 
 def test_window_maintains_configured_concurrency() -> None:
