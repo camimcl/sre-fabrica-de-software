@@ -56,13 +56,28 @@ As três execuções AI_HYBRID tiveram `ai_predictions = 20` em 20 janelas e `mo
 | 4 | `ParseError` no `run-sprint12.ps1` (chave `}` extra) | chave removida | execução completa com `status.json` zerado |
 | 5 | Versão divergente entre arquivos | `1.0.0` em backend, frontend, OpenAPI, referência e UI | `check`: referência confere com OpenAPI |
 
-**CI (GitHub Actions):** os jobs falham antes de iniciar (0 passos) com a mensagem "account is locked due to a billing issue". Não é falha de código: é bloqueio de cobrança da conta. Resolver em *GitHub → Settings → Billing and plans*; depois, reexecutar os *workflows*. Enquanto isso, a validação equivalente foi feita localmente (198 + 14 testes).
+**CI (GitHub Actions):** o workflow "LoadForge CI" foi concluído com sucesso no commit de merge `99444db` (https://github.com/camimcl/sre-fabrica-de-software/actions/runs/46195484120). Durante o desenvolvimento da Sprint 12 os jobs falhavam antes de iniciar por bloqueio de cobrança da conta no GitHub; resolvido o bloqueio, a pipeline voltou a executar.
 
 ## 5. Versão congelada (Code Freeze)
 
-- Versão: **v1.0.0**; branch de origem `release/v1.0.0`; tag `v1.0.0` e GitHub Release criadas após o merge.
+- Versão: **v1.0.0**, commit de merge `99444db` na `main` (PR #31, 28/11/2026). Tag oficial: `v1.0.0`.
 - A partir da tag, só entram correções críticas, com novo patch (v1.0.1).
 - Histórico em `CHANGELOG.md`.
+
+Tags de marco criadas no repositório, uma por entrega:
+
+| Tag | Entrega |
+|---|---|
+| v0.2.0 | Sprint 02: arquitetura, banco e esqueleto |
+| v0.3.0 | Sprint 03: autenticação, perfis e CRUD |
+| v0.4.0 | Sprint 04: motor de testes de carga |
+| v0.5.0 | Sprint 05: IA local e controle adaptativo |
+| v0.6.0 | Sprint 06: avaliação experimental e relatórios |
+| v0.7.0 | Sprint 07: consulta, análise e auditoria |
+| v0.8.0 | Sprint 08: permissões e usabilidade |
+| v0.9.0 | Sprint 09: QA e regressão |
+| v1.0.0-rc.1 | Sprint 10: Release Candidate |
+| v1.0.0 | Sprint 12: versão final (Code Freeze) |
 
 ## 6. Link do repositório
 
@@ -80,10 +95,49 @@ Plano e cronograma em `docs/ensaio-apresentacao.md` e `docs/roteiro-apresentacao
 
 **Andamento:** o ensaio com o grupo ainda **não foi realizado**. Após fazê-lo, registrar data, duração, participantes, problemas e ajustes na tabela do arquivo `docs/ensaio-apresentacao.md`.
 
-## 9. Ajustes finais necessários
+## 9. Prints da interface (sistema real, versão 1.0.0)
 
-- Resolver o bloqueio de cobrança do GitHub e confirmar CI verde.
+Capturados em 28/11/2026 no ambiente local, com a conta QA e os dados reais da Sprint 12 (arquivos em `docs/evidences/sprint-12/prints/`).
+
+![Projetos e endpoints: projeto da Sprint 12](evidences/sprint-12/prints/01-projetos.jpg)
+
+*Figura 1 — Tela Projetos, com o projeto gerado pelo roteiro da Sprint 12 e o selo "Acesso QA".*
+
+![Endpoint com autorização registrada](evidences/sprint-12/prints/02-endpoint-autorizado.jpg)
+
+*Figura 2 — Endpoint do alvo controlado com "Autorização registrada".*
+
+![Execuções com IA aprovada](evidences/sprint-12/prints/03-execucoes-ia-aprovada.jpg)
+
+*Figura 3 — Tela Execuções com o selo "IA aprovada · random-forest".*
+
+![Cenários](evidences/sprint-12/prints/04-cenarios.jpg)
+
+*Figura 4 — Cenários das três estratégias (Fixa, Regras e IA híbrida) e formulário de novo cenário.*
+
+![Modelo local aprovado](evidences/sprint-12/prints/05-modelo-aprovado.jpg)
+
+*Figura 5 — Modelos locais: random-forest aprovado, 112 amostras, F1 1,0, recall 1,0, meta de recall 0,80 atingida.*
+
+![Monitor adaptativo da IA híbrida](evidences/sprint-12/prints/06-monitor-ia-hibrida.jpg)
+
+*Figura 6 — Monitor adaptativo: por janela, concorrência, vazão, P95, erros, risco previsto pelo modelo (%) e decisão (por exemplo, risco de 98% na janela 8 leva a "Reduzir 16→12").*
+
+![Relatórios: execuções do projeto](evidences/sprint-12/prints/07-relatorios-execucoes.jpg)
+
+*Figura 7 — Relatórios: 17 execuções do projeto, com filtro por estratégia.*
+
+![Comparação das três estratégias](evidences/sprint-12/prints/08-comparacao-tres-estrategias.jpg)
+
+*Figura 8 — Comparação com 3 repetições por estratégia: Fixa 285,1 rps, P95 médio 74 ms, conformidade 60%; Regras 285,5 rps, 58 ms, 100%; IA híbrida 285,4 rps, 45 ms, 100%.*
+
+![Dashboard](evidences/sprint-12/prints/09-dashboard.jpg)
+
+*Figura 9 — Dashboard: 17 execuções, 3 cenários, 1 endpoint, 1 comparação, conclusão 100%.*
+
+## 10. Ajustes finais necessários
+
 - Gravar e publicar os dois vídeos; preencher os links.
 - Realizar e registrar o ensaio.
-- Conferir prints da interface (login, projetos, execução ao vivo, comparação, modelo) com o sistema rodando em http://127.0.0.1:5173.
+- Criar a release `v1.0.0` na página de Releases do GitHub (a tag já existe).
 - Entrega do PDF único (Sprints 1–12) pelo Scrum Master, com nome `Grupo21_LoadForge_...`.
